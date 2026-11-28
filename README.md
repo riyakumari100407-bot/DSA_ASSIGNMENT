@@ -1,24 +1,40 @@
-# Recursion Practice Assignment (Java)
+# Stack Using Linked List (Java)
 
-This repository contains separate Java solutions for all 26 questions in the Recursion Practice Assignment.
+## Assignment
+Implement a Stack using a manually created Singly Linked List.
 
 ## Files
-- Q1–Q6: Basic recursion
-- Q7–Q8: Strings
-- Q9–Q13: Number recursion
-- Q14: Fibonacci series
-- Q15–Q18: GCD, LCM, and number conversion
-- Q19–Q21: Character and string operations
-- Q22–Q26: Arrays and searching
+- `Node.java` – node structure (`data` and `next`)
+- `Stack.java` – `push`, `pop`, `peek`, `isEmpty`, `size`, and `display`
+- `Main.java` – demonstrates all required operations
+- `Challenge1.java` – reverse a string using Stack
+- `Challenge2.java` – palindrome check using Stack
+- `Challenge3.java` – reverse stack order using another Stack
+- `Challenge4.java` – find the middle element by linked-list traversal
 
-## How to run
-Compile and run one file at a time. Example:
+## Restrictions followed
+The implementation does not use Java's built-in `Stack`, `ArrayList`, `LinkedList`, or any other collection framework.
+
+## Compile and run
+Open a terminal in this folder and run:
 
 ```bash
-javac Q1_PrintNumbers1ToN.java
-java Q1_PrintNumbers1ToN
+javac Node.java Stack.java Main.java
+java Main
 ```
 
-Each Java file contains its own `main` method and reads input in the format described in the assignment.
+Run an additional challenge (after compiling all files):
 
-Note: The solutions use recursion as requested. Inputs should follow the constraints in the assignment; array questions require a positive array size.
+```bash
+javac *.java
+java Challenge1
+java Challenge2
+java Challenge3
+java Challenge4
+```
+
+## Notes
+- `pop()` and `peek()` return `-1` when the stack is empty. Since `-1` can also be a valid element, the printed underflow/empty message distinguishes the empty case in this beginner assignment.
+- `Challenge2` ignores spaces, punctuation, and letter case.
+- `Challenge3` transfers all elements from the original stack into a second stack. The returned stack has the reversed top-to-bottom order; the original stack becomes empty.
+- `Challenge4` uses the element at index `size / 2` from the top. For an even-sized stack, this is the lower middle (closer to the bottom).
